@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تحميل اللعبة - <%= content.siteName %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo"><%= content.siteName %></div>
+    <nav>
+      <a href="/">الرئيسية</a>
+      <a href="/download">تحميل اللعبة</a>
+      <a href="/instructions">طريقة التشغيل</a>
+    </nav>
+  </div>
+
+  <div class="container">
+    <div class="card" style="text-align:center">
+      <h2>تحميل ملفات اللعبة</h2>
+      <p style="color:#9aa3b2">بالضغط على الزر بينزل عندك 3 ملفات على جهازك. المتصفح ممكن يسألك "السماح بتحميل عدة ملفات" اضغط Allow / سماح.</p>
+
+      <%
+        const slots = ["file1", "file2", "file3"];
+        const availableCount = slots.filter(s => content.files[s] && content.files[s].storedName).length;
+      %>
+
+      <% if (availableCount === 0) { %>
+        <p class="status-missing">لا توجد ملفات مرفوعة حالياً، حاول لاحقاً.</p>
+      <% } else { %>
+        <button id="downloadBtn" class="btn btn-primary" style="margin-top:10px">
+          تحميل اللعبة (<%= availableCount %> ملفات)
+        </button>
+      <% } %>
+
+      <div class="files-list" style="text-align:right; margin-top:30px">
+        <% slots.forEach(function(slot){ const f = content.files[slot]; %>
+          <div class="file-row">
+            <span><%= f.label %></span>
+            <% if (f.storedName) { %>
+              <span class="status-ok">جاهز ✓</span>
+            <% } else { %>
+              <span class="status-missing">غير متوفر</span>
+            <% } %>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">© <%= new Date().getFullYear() %> <%= content.siteName %></div>
+
+  <script>
+    const btn = document.getElementById("downloadBtn");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const slots = <%- JSON.stringify(slots.filter(s => content.files[s] && content.files[s].storedName)) %>;
+        btn.disabled = true;
+        btn.textContent = "جاري التحميل...";
+        slots.forEach((slot, i) => {
+          setTimeout(() => {
+            const a = document.createElement("a");
+            a.href = "/file/" + slot;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            if (i === slots.length - 1) {
+              setTimeout(() => {
+                btn.disabled = false;
+                btn.textContent = "تحميل اللعبة (" + slots.length + " ملفات)";
+              }, 1000);
+            }
+          }, i * 700); // تأخير بسيط بين كل تحميل وآخر
+        });
+      });
+    }
+  </script>
+</body>
+</html>

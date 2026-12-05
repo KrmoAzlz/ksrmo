@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo">لوحة التحكم</div>
+    <nav>
+      <a href="/" target="_blank">مشاهدة الموقع ↗</a>
+      <form method="POST" action="/admin/logout" style="display:inline">
+        <button class="btn btn-secondary" type="submit" style="padding:8px 16px;margin-inline-start:16px">خروج</button>
+      </form>
+    </nav>
+  </div>
+
+  <div class="container">
+    <% if (message) { %>
+      <div class="alert"><%= message %></div>
+    <% } %>
+
+    <div class="card">
+      <h2>1) ملفات اللعبة (3 ملفات تُحمَّل عند الضغط على زر التحميل)</h2>
+      <% ["file1","file2","file3"].forEach(function(slot){ const f = content.files[slot]; %>
+        <div class="file-row" style="flex-direction:column; align-items:stretch; gap:10px">
+          <div class="top-row">
+            <strong><%= f.label %></strong>
+            <% if (f.storedName) { %>
+              <span class="status-ok">موجود: <%= f.originalName %></span>
+            <% } else { %>
+              <span class="status-missing">لا يوجد ملف</span>
+            <% } %>
+          </div>
+          <form class="admin-form" method="POST" action="/admin/upload/<%= slot %>" enctype="multipart/form-data" style="display:flex; gap:10px; align-items:center">
+            <input type="text" name="label" placeholder="اسم الملف (مثال: ملف التثبيت)" value="<%= f.label %>" style="flex:1">
+            <input type="file" name="gamefile" required style="flex:2">
+            <button class="btn btn-primary" type="submit">رفع / استبدال</button>
+          </form>
+          <% if (f.storedName) { %>
+            <form method="POST" action="/admin/delete/<%= slot %>">
+              <button class="btn btn-danger" type="submit">حذف هذا الملف</button>
+            </form>
+          <% } %>
+        </div>
+      <% }); %>
+    </div>
+
+    <div class="card">
+      <h2>2) محتوى الموقع</h2>
+      <form class="admin-form" method="POST" action="/admin/content">
+        <div>
+          <label>اسم الموقع / اللعبة</label>
+          <input type="text" name="siteName" value="<%= content.siteName %>">
+        </div>
+        <div>
+          <label>الجملة التعريفية (أسفل العنوان الرئيسي)</label>
+          <input type="text" name="tagline" value="<%= content.tagline %>">
+        </div>
+        <div>
+          <label>مقدمة عن اللعبة (الصفحة الرئيسية)</label>
+          <textarea name="homeIntro" style="min-height:100px"><%= content.homeIntro %></textarea>
+        </div>
+        <div>
+          <label>شرح التشغيل والتظبيط (يدعم Markdown: ## عنوان، - نقاط، **عريض**)</label>
+          <textarea name="instructions"><%= content.instructions %></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">حفظ التعديلات</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

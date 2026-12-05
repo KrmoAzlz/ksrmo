@@ -1,0 +1,19 @@
+{
+  "name": "general-game-site",
+  "version": "1.0.0",
+  "description": "موقع تحميل لعبة الجنرال مع لوحة تحكم آدمن",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "hash": "node scripts/make-hash.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "marked": "^12.0.2",
+    "multer": "^2.0.1"
+  }
+}

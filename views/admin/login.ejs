@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دخول الأدمن</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="login-box card">
+    <h2 style="text-align:center">لوحة تحكم الأدمن</h2>
+    <% if (error) { %>
+      <p class="status-missing" style="text-align:center"><%= error %></p>
+    <% } %>
+    <form class="admin-form" method="POST" action="/admin/login">
+      <div>
+        <label>اسم المستخدم</label>
+        <input type="text" name="username" required autofocus>
+      </div>
+      <div>
+        <label>كلمة المرور</label>
+        <input type="password" name="password" required>
+      </div>
+      <button type="submit" class="btn btn-primary">دخول</button>
+    </form>
+  </div>
+</body>
+</html>

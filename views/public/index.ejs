@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= content.siteName %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo"><%= content.siteName %></div>
+    <nav>
+      <a href="/">الرئيسية</a>
+      <a href="/download">تحميل اللعبة</a>
+      <a href="/instructions">طريقة التشغيل</a>
+    </nav>
+  </div>
+
+  <div class="hero">
+    <h1><%= content.siteName %></h1>
+    <p><%= content.tagline %></p>
+    <a href="/download" class="btn btn-primary">تحميل اللعبة الآن</a>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h2>عن اللعبة</h2>
+      <p><%= content.homeIntro %></p>
+    </div>
+    <div class="card">
+      <h2>خطوات سريعة</h2>
+      <p>1. روح لصفحة <a href="/download" style="color:#ffb347">تحميل اللعبة</a> واضغط الزر.</p>
+      <p>2. بينزل عندك 3 ملفات على جهازك.</p>
+      <p>3. تابع <a href="/instructions" style="color:#ffb347">شرح التشغيل والتظبيط</a> خطوة بخطوة.</p>
+    </div>
+  </div>
+
+  <div class="footer">© <%= new Date().getFullYear() %> <%= content.siteName %></div>
+</body>
+</html>
